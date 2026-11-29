@@ -1,5 +1,6 @@
 {
   "name": "sawt-ai",
+  "license": "UNLICENSED",
   "type": "module",
   "private": true,
   "scripts": {

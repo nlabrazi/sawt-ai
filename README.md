@@ -1,14 +1,12 @@
-<a name="readme-top"></a>
+<a id="readme-top"></a>
 
 <!-- PROJECT SHIELDS -->
 [![Contributors][contributors-shield]][contributors-url]
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
+[![Proprietary License][license-shield]][license-url]
 [![LinkedIn][linkedin-shield]][linkedin-url]
-
-
 
 <!-- TABLE OF CONTENTS -->
 <details>
@@ -17,382 +15,189 @@
     <li>
       <a href="#about-the-project">About The Project</a>
       <ul>
-        <li><a href="#️-description">Description</a></li>
-        <li><a href="#-planned-features">Planned Features</a></li>
-        <li><a href="#️-built-with">Built With</a></li>
+        <li><a href="#description">Description</a></li>
+        <li><a href="#architecture">Architecture &amp; Core Capabilities</a></li>
+        <li><a href="#built-with">Built With</a></li>
       </ul>
     </li>
     <li>
-      <a href="#-getting-started">Getting Started</a>
+      <a href="#getting-started">Getting Started</a>
       <ul>
-        <li><a href="#-installation">Installation</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation &amp; Docker Compose</a></li>
+        <li><a href="#web-usage">Web Usage &amp; Audio Policy</a></li>
+        <li><a href="#android">Android App (Capacitor Beta)</a></li>
+        <li><a href="#hadith-search">Hadith Search (Text &amp; Voice Beta)</a></li>
+        <li><a href="#quran-content-tafsir">French Translation &amp; Tafsir Workflow</a></li>
+        <li><a href="#public-pages-contact">Public Pages &amp; Contact Form</a></li>
+        <li><a href="#environment-variables">Environment Variables</a></li>
       </ul>
     </li>
-    <li><a href="#-contributing">Contributing</a>
+    <li><a href="#tests">Tests, Benchmarks &amp; CI/CD</a></li>
+    <li>
+      <a href="#contributing">Contributing</a>
       <ul>
-        <li><a href="#-license">License</a></li>
-        <li><a href="#-contact">Contact</a></li>
+        <li><a href="#license">License</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </li>
   </ol>
 </details>
 
-
-
 <!-- ABOUT THE PROJECT -->
-# 🧠 About The Project
+<a id="about-the-project"></a>
+# 🧠 About The Project — Sawt-AI
 
 <p align="center">
-  <a href="https://nabster.dev">
-    <img src="ui/public/assets/images/screenshot.png" alt="Screenshot" width="100%" height="400" />
+  <a href="https://sawt-ai.nabster.dev">
+    <img src="ui/public/assets/images/screenshot.png" alt="Sawt-AI Application Screenshot" width="100%" />
   </a>
 </p>
 
-
-
-<!-- DESCRIPTION -->
+<a id="description"></a>
 ### ℹ️ Description
 
-Sawt-AI is an AI-powered application designed to detect and classify Quranic verses from audio inputs. It leverages machine learning techniques to process and analyze audio data for accurate recognition.
+**Sawt-AI** is an AI-powered web and Android application that identifies Quranic verses from live audio recitations or uploaded recordings, provides Tajwid and verified French translation/tafsir consultation, and offers French text and voice search across authentic HadeethEnc Hadith sources.
 
-- 🎧 Audio Processing: Transcribes recitations from recorded or uploaded audio files.
-- 🧠 Machine Learning Models: Combines Whisper transcription, verse matching, and optional imam prediction.
-- 📊 Dataset Management: Includes structured datasets for training and evaluation purposes.
-
----
-
-## 🚀 Planned Features
-
-- 🔍 Enhanced Accuracy: Improve model precision through advanced training techniques.
-- 🌐 Web Interface: Develop a user-friendly web interface for easier interaction.
-- 📱 Mobile Compatibility: Optimize the application for mobile device usage.
-- 🗣️ Real-time Detection: Enable real-time audio analysis and verse recognition.
-- 🛠️ Customization Options: Allow users to customize detection parameters and settingsd.
+- 🎧 **Quran Recitation Recognition**: Transcribes Arabic recitations with **Faster-Whisper** (`ctranslate2`), ranks candidate passages with calibrated confidence thresholds, distinguishes confirmed verses from ambiguous proposals, and safely rejects non-Quranic speech, music, or silence.
+- 🗣️ **Optional Imam Identification**: Integrates a **SpeechBrain** ECAPA speaker model mounted from `./training` when available.
+- 📖 **Tajwid Reader & Verified French Tafsir**: Displays Arabic verse details with Tajwid rules, QuranEnc French translation, and human-verified French tafsir entries (Ibn Kathir / As-Sa‘di) backed by Supabase.
+- 🔎 **Hadith Search (Beta)**: French typed and voice search (`POST /hadith/transcribe` + `POST /hadith/search`) combining strict keyword retrieval and multilingual E5-base semantic search over HadeethEnc — texts are never LLM-generated.
+- 📱 **Web & Android (Capacitor 8)**: Nuxt 4 + Vue 3 frontend compiled both as an SSR web app and as an Android beta APK via Capacitor ([`ui/ANDROID.md`](ui/ANDROID.md)).
+- 📊 **Analytics & Health Checks**: Extends **`@nlabrazi/nuxt-layer`** for self-hosted **Umami** analytics (`sawt-ai.nabster.dev`, excluding `/internal/**` and disabled in Android builds) and public `GET /api/health` on the UI alongside `GET /health` on FastAPI.
 
 ---
 
+<a id="architecture"></a>
+## ⚡ Architecture & Core Capabilities
 
+The repository is split into two primary services orchestrated by [`docker-compose.yml`](docker-compose.yml):
 
+| Service | Stack | Default Port | Responsibilities |
+| :--- | :--- | :--- | :--- |
+| **`ui`** | Nuxt 4, Vue 3, TypeScript, Motion-V, Capacitor 8, `@nlabrazi/nuxt-layer` | `3000` | Responsive web UI, SSR legal/contact pages, recording/upload UX, Tajwid & Hadith readers, `/api/health`, Android APK build pipeline. |
+| **`api`** | FastAPI, Python 3.12 (`api/.python-version`), Faster-Whisper, RapidFuzz, PyTorch (CPU), SpeechBrain, Sentence-Transformers | `8000` | Audio validation & transcription (`/recognize`, `/hadith/transcribe`), passage matching, Tajwid & Quran content (`/tajwid`, `/quran/content`), Hadith hybrid search (`/hadith/search`), Supabase feedback & internal tafsir review (`/feedback`, `/internal/tafsir`), `/health`. |
+
+---
+
+<a id="built-with"></a>
 ### 🏗️ Built With
 
-* [![Python][Python.io]][Python-url]
+* [![Nuxt 4][Nuxt.js]][Nuxt-url]
+* [![Vue 3][Vue.js]][Vue-url]
+* [![TypeScript][TypeScript.js]][TypeScript-url]
+* [![Capacitor][Capacitor.io]][Capacitor-url]
+* [![FastAPI][FastAPI.io]][FastAPI-url]
+* [![Python 3.12][Python.io]][Python-url]
 * [![Docker][Docker.io]][Docker-url]
+* [![Biome][Biome.js]][Biome-url]
+* [![Vitest][Vitest.js]][Vitest-url]
 * [![Playwright][Playwright.io]][Playwright-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-
+---
 
 <!-- GETTING STARTED -->
+<a id="getting-started"></a>
 # ✅ Getting Started
 
-This project is now split into two services:
+<a id="prerequisites"></a>
+### 📋 Prerequisites
 
-- `ui`: Nuxt application on `http://localhost:3000`
-- `api`: FastAPI service on `http://localhost:8000`
+- **Docker** & **Docker Compose**
+- **Node.js 26** (for local frontend tooling/tests) and GitHub Packages authentication in `~/.npmrc` for `@nlabrazi/*` packages (`@nlabrazi:registry=https://npm.pkg.github.com/`)
+- **Python 3.12** (see [`api/.python-version`](api/.python-version)) for local backend tests and scripts
 
-### 💻 Installation
+<a id="installation"></a>
+### 💻 Installation & Docker Compose
 
 ```bash
 # Clone the repository
 git clone https://github.com/nlabrazi/sawt-ai.git
 cd sawt-ai
 
-# Start both services
+# Copy root and backend environment templates
+cp .env.example .env
+cp api/.env.example api/.env
+
+# Start both services (UI on http://localhost:3000, API on http://localhost:8000)
 docker compose up --build
 ```
 
-Le conteneur UI exécute `npm ci` à chaque démarrage pour synchroniser son
-volume `node_modules` avec le lockfile, y compris après l'ajout de Capacitor.
-Cette installation nécessite l'accès au registre npm. Le cache Nuxt utilise
-un volume dédié pour éviter les conflits de permissions avec les builds locaux.
-Après une modification du Dockerfile, reconstruire et relancer uniquement l'UI :
+The `ui` development container checks its mounted `node_modules` volume at startup (`[ -x node_modules/.bin/nuxt ] || npm ci`) and keeps `.nuxt` in a dedicated named volume (`ui_nuxt`) to avoid permission conflicts with host builds. After modifying [`ui/Dockerfile`](ui/Dockerfile), rebuild only the UI service:
 
 ```bash
 docker compose up -d --build --no-deps ui
 ```
 
-### 📱 Android
+The production Docker builds (`ui/Dockerfile` target `prod` with BuildKit `npmrc` secret, and `api/Dockerfile` using CPU-only PyTorch wheels) are published automatically to GHCR by Jenkins.
 
-Une version Android bêta embarque l'interface Nuxt avec Capacitor et utilise
-la même API FastAPI. Le bouton de téléchargement est disponible sur le site.
-Voir le [guide Android](ui/ANDROID.md) pour la génération des APK signés,
-la conservation de la clé et la distribution de l'application.
+<a id="web-usage"></a>
+### ▶️ Web Usage & Audio Policy
 
-### ▶️ Usage web
-
-1. Open `http://localhost:3000`
-2. Press the central microphone once to start recording
-3. Recite a Quran passage, then press the same button again to stop and analyze
-4. Alternatively, upload an existing audio file
-5. The UI sends the completed audio to `POST /recognize` on the API
-6. The API returns:
+1. Open `http://localhost:3000`.
+2. Press the central microphone button once to start recording.
+3. Recite a Quran passage, then press the same button again to stop and analyze (or upload an existing audio file).
+4. The UI sends the completed audio to `POST /recognize` on the API and receives:
    - Arabic transcription
-   - A confirmed Quran passage when the evidence is sufficient
+   - A confirmed Quran passage when evidence is sufficient
    - An explicitly labelled proposal when two neighbouring passages remain plausible
-   - Imam predictions if enabled
+   - Imam predictions if enabled and mounted under `./training`
 
-French speech, conversations, songs, silence, and uncertain audio are expected
-to return no Quran passage instead of a low-confidence guess.
-The application does not listen continuously: recording ends only after the
-second press or when the 90-second safety limit is reached.
+Non-Quranic French speech, conversations, songs, silence, and uncertain audio return no Quran passage rather than a low-confidence guess. The app never listens continuously: recording stops on the second press or at the 90-second safety limit.
 
-### 🔧 Local Notes
+#### Local Technical Notes
+- **API healthcheck**: `GET http://localhost:8000/health` (reports imam detection, upload policy, and detection policy).
+- **UI healthcheck**: `GET http://localhost:3000/api/health` (provided by `@nlabrazi/nuxt-layer`).
+- **Supported audio formats**: `wav`, `mp3`, `m4a`, `ogg`, `webm`.
+- **Upload limits**: `12 MB` max file size, `90 seconds` max duration for Quran recognition (`30 seconds` in UI / `31 seconds` server tolerance for Hadith voice search).
+- **Privacy**: Temporary uploaded audio is deleted at the end of every request (on both success and failure).
 
-- The API healthcheck is available at `http://localhost:8000/health`
-- Supported audio types include `wav`, `mp3`, `m4a`, `ogg`, `webm`
-- The uploaded file limit is `12 MB`
-- The maximum audio duration expected by the UI is `90 seconds`
-- Imam detection depends on the model mounted from `./training`
+<a id="android"></a>
+### 📱 Android App (Capacitor Beta)
 
-### Pages publiques et formulaire de contact
+An Android beta wraps the Nuxt UI with **Capacitor 8** (`@capacitor/android`) and connects to the same FastAPI backend over HTTPS (with Umami disabled automatically for Android builds). A download link is exposed on the web UI (`NUXT_PUBLIC_ANDROID_DOWNLOAD_URL`).
 
-Les pages publiques `/legal-notice` (mentions légales et confidentialité),
-`/terms-of-service` (CGU) et `/contact` sont accessibles
-directement et depuis le footer. Leur contenu est rendu côté serveur et reste
-lisible sans JavaScript. Elles suivent le mécanisme de sélection par URL déjà
-utilisé pour `/internal/tafsir`.
+See [`ui/ANDROID.md`](ui/ANDROID.md) for signed APK/AAB builds (`npm run android:release`, `npm run android:bundle`, `npm run android:publish`), keystore management, and distribution instructions.
 
-Le footer propose uniquement deux documents légaux, « Mentions légales » et
-« CGU », ainsi que la page Contact. La confidentialité est intégrée à la section
-`/legal-notice#privacy`. Les anciennes adresses `/privacy-policy` et
-`/privacy-policy/` redirigent vers cette section avec un statut HTTP 301.
+<a id="hadith-search"></a>
+### 🔎 Hadith Search (Text & Voice Beta)
 
-Ces pages s’adressent aux visiteurs de Sawt-AI et décrivent l’utilisation du site,
-ses limites et ses traitements de données. L’hébergement est OVHcloud, avec les
-serveurs du site situés en Allemagne. Cette localisation n’est pas attribuée aux
-services tiers Supabase, Web3Forms, Umami ou Google Fonts.
+Hadith search is available in the **Hadiths** mode of the Nuxt interface (Beta). Type a French subject or press the microphone next to the search bar (e.g., *"Trouve-moi le ou les hadiths qui parlent du mariage"*). Recording stops on press or after 30 seconds, inserts the recognized French sentence into the search bar for optional editing, and queries `POST /hadith/search` (`limit: 3`). Texts come strictly from **HadeethEnc** and are never generated.
 
-`ui/app/content/legal.ts` contient la date de mise à jour, l’hébergement et les
-coordonnées de l’éditeur. Les coordonnées non renseignées ne sont pas affichées.
-L’éditeur est Nabil Labrazi et l’adresse de contact par défaut est
-`na.labrazi@gmail.com`. `NUXT_PUBLIC_CONTACT_EMAIL` permet de remplacer cette
-adresse dans la page Contact et les documents légaux.
+#### Voice Transcription Flow (`POST /hadith/transcribe`)
+- Reuses the loaded Whisper model with `language="fr"` and voice activity detection, sharing upload validation and the `MAX_CONCURRENT_INFERENCES` (default `2`) budget with Quran recognition.
+- Returns `{ "query": "..." }`; transcribed text is never logged, and temporary audio is deleted immediately.
+- Leaving Hadith mode stops the microphone, cancels pending transcription/search requests, and discards late responses.
 
-Le formulaire transmet les messages directement depuis le navigateur à
-Web3Forms. Dans le `.env` **à la racine du projet**, renseigner :
-
-```dotenv
-NUXT_PUBLIC_CONTACT_EMAIL=na.labrazi@gmail.com
-NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY=cle_web3forms_associee_a_cette_adresse
-```
-
-Le fichier `.env.example` présente ces variables. Docker Compose lit le `.env`
-racine pour les transmettre au service `ui`. Le fichier `api/.env` est chargé
-uniquement par le backend et ne configure pas le formulaire de contact.
-
-La clé Web3Forms est une
-[clé publique prévue pour le frontend](https://docs.web3forms.com/getting-started/faq),
-associée à l’adresse destinataire chez Web3Forms. Une clé d’un autre site peut
-être réutilisée si elle correspond à cette adresse et si les éventuelles
-restrictions de domaine autorisent Sawt-AI. Modifier `NUXT_PUBLIC_CONTACT_EMAIL`
-seul ne change pas le destinataire du formulaire.
-
-Après une modification de ces variables avec Docker Compose :
-
-```bash
-docker compose up -d --force-recreate --no-deps ui
-```
-
-La page reprend la structure et les styles du
-[composant Contact du portfolio](https://github.com/nlabrazi/portfolio-3d/blob/ac175ee9c1bf2741a2acb7628d4478dc3494d2fa/app/components/sections/Contact.vue) :
-deux cartes de même largeur, coordonnées à gauche, formulaire à droite, nom et
-e-mail côte à côte sur ordinateur, bouton dégradé et hCaptcha chargé lors de
-l’interaction. Les styles Tailwind sont adaptés en CSS local pour conserver
-les dépendances de Sawt-AI. Les icônes de marque reprises du portfolio sont
-issues de Font Awesome Free, par Fonticons, Inc. ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
-
-Sans clé, la présentation reste visible mais le formulaire est désactivé ; le
-contact par e-mail reste accessible. Le formulaire présente quatre champs
-obligatoires, empêche les envois simultanés et conserve les champs en cas
-d’échec. Une nouvelle vérification hCaptcha est requise après chaque tentative.
-La clé de site hCaptcha partagée de Web3Forms Free est utilisée, comme dans le
-portfolio ; aucune clé hCaptcha personnelle supplémentaire n’est nécessaire.
-Il n’effectue aucune relance automatique. Une confirmation n’est affichée
-qu’après une réponse positive de Web3Forms. Sans JavaScript, les coordonnées
-restent lisibles et le contact est possible par e-mail.
-
-La politique décrit la suppression du fichier audio reçu en fin de requête et
-les retours volontaires conservés dans Supabase. Aucune durée de conservation
-ni procédure automatique de purge n’est inventée pour les retours, journaux ou
-statistiques. Elle précise également le traitement des messages de contact par
-Web3Forms, hCaptcha et la messagerie de l’éditeur. Actualiser le texte si la configuration
-de ces services évolue.
-
-Vérification locale : ouvrir les trois pages sur `http://localhost:3000`,
-tester les liens du footer à 320 et 375 pixels de largeur, puis le retour
-à l’accueil. Les contrôles automatisés sont disponibles avec :
-
-```bash
-cd ui
-npm test -- tests/app.spec.ts tests/components/AppFooter.spec.ts tests/components/ContactScreen.spec.ts
-PLAYWRIGHT_BASE_URL=http://localhost:3100 npm run test:e2e -- tests/e2e/legal-pages.spec.ts tests/e2e/contact.spec.ts tests/e2e/navigation.spec.ts
-```
-
-Playwright configure une clé factice lorsqu’il démarre son serveur ; les tests
-de contact simulent Web3Forms et hCaptcha et n’envoient aucun e-mail. Si un serveur existant
-est réutilisé sans clé configurée, les tests d’envoi sont ignorés. Utiliser un port
-libre, comme `3100`, pour tester le formulaire avec le serveur dédié.
-
-### 🧪 Tests
-
-Backend API test runner with your `py=/usr/bin/python3` alias:
-
-```bash
-py test
-```
-
-Backend API tests:
-
-```bash
-python3 -m venv api/.venv
-api/.venv/bin/pip install -r api/requirements-test.txt
-api/.venv/bin/pytest -c api/pytest.ini api/tests
-```
-
-Frontend unit tests:
-
-```bash
-cd ui
-npm test
-```
-
-Frontend End-to-End (E2E) tests with Playwright:
-
-```bash
-cd ui
-npm run test:e2e
-```
-
-Run E2E tests in interactive UI mode or view HTML reports:
-
-```bash
-npm run test:e2e:ui
-npm run test:e2e:report
-```
-
-Run E2E tests with the official Playwright Docker image:
-
-```bash
-docker run --rm --ipc=host -e CI=true -w /workspace/ui \
-  -v $(pwd):/workspace \
-  mcr.microsoft.com/playwright:v1.63.0-noble \
-  bash -c "npm ci && npm run test:e2e"
-```
-
-Verse detection quality benchmark (text matching only):
-
-```bash
-api/.venv/bin/python api/scripts/evaluate_verse_detection.py
-```
-
-The versioned corpus is stored in `api/evaluation/verse_detection_corpus.json`.
-Add transcriptions observed from real audio to this file before tuning detection
-thresholds. This benchmark measures exact passage accuracy, precision, recall,
-false positives, and matching latency; it does not measure Whisper accuracy.
-
-Hadith search is available in the **Hadiths** mode of the Nuxt interface (Beta).
-Type a subject in French or press the microphone beside the search bar and say,
-for example, “Trouve-moi le ou les hadiths qui parlent du mariage”. Press the stop
-button to transcribe and search. The recording also stops automatically after
-30 seconds. The recognized sentence appears in the search bar; you can correct
-it and search again. Open one of up to three proposals to read the Arabic text,
-translation, and available source details.
-The landing screen links to Quran and Hadith search, with a separate FAQ.
-The Sawt AI logo returns home and resets searches. Leaving Hadith mode clears
-the query and results. Pending searches are cancelled on exit; Quran recording
-prevents switching modes until the recording is finished. Leaving Hadith mode
-stops its microphone, cancels pending transcription/search and discards late
-responses. Texts come from HadeethEnc and are never generated.
-
-Hadith voice search requires microphone permission and HTTPS (or localhost).
-Permission denial, unsupported browsers, unreadable audio and transcription
-errors leave typed search available. No continuous listening or spoken answer
-is involved: results use the existing Hadith cards.
-
-The UI sends the recorded file as multipart field `file` to
-`POST /hadith/transcribe`. The API returns the original French transcription:
-
-```json
-{ "query": "Trouve-moi les hadiths qui parlent du mariage" }
-```
-
-The UI then calls `POST /hadith/search` with that query and `limit: 3`. Recognized
-request prefixes are removed inside the existing search service, preserving the
-subject and negations. Voice input uses the same keyword/semantic policy as
-text input; it does not guarantee three relevant results or search exhaustiveness.
-
-The transcription endpoint reuses the loaded Whisper model with `language="fr"`
-and voice activity detection. Audio upload validation and the concurrency budget
-(`MAX_CONCURRENT_INFERENCES`, default 2) are shared with Quran recognition.
-The file limit is 12 MB. The server accepts up to 31 seconds, allowing one second
-for the browser's asynchronous stop and final codec frame around the UI's
-30-second recording limit. Temporary audio is deleted on success and failure;
-transcribed text is not logged by the transcription service.
-
-| Status | Meaning |
-| --- | --- |
+| HTTP Status | Meaning |
+| :--- | :--- |
 | `400` | Empty audio file |
-| `413` | File size or duration limit exceeded |
-| `415` | Unsupported signature or undecodable audio |
+| `413` | File size (12 MB) or duration (31s) limit exceeded |
+| `415` | Unsupported file signature or undecodable audio |
 | `422` | Missing file, no usable spoken query, or query longer than 300 characters |
 | `503` | Transcription model unavailable or inference failed |
 
-Restart the API after updating the backend code to register the new endpoint:
+#### Building & Operating the Hadith Index
+
+Short subjects (up to three words after stripping recognized request prefixes) use exact keyword matching (with singular/plural variants, accent-sensitive) across French titles, texts, and explanations. Longer phrases and negations use E5-base (`intfloat/multilingual-e5-base` / `multi_context`) semantic retrieval.
 
 ```bash
-docker compose restart api
-```
-
-API tests mock Whisper; browser voice tests use a real MediaRecorder with a
-synthetic audio stream and mocked transcription/source responses. Before release,
-check a real French microphone recording against the running API, for example
-requests about marriage, a request with a negation, silence, and a correction of
-the recognized sentence. These automated tests verify the workflow and error
-handling, rather than measuring speech recognition or religious relevance.
-
-Build the current E5-base / multi_context index before the first search:
-
-```bash
+# Build the E5-base / multi_context index inside the API container
 docker compose exec api python scripts/build_hadith_index.py
-```
 
-The index and metadata are local artifacts ignored by Git. Restart the API if it
-has already loaded an older index. Results require Internet access to HadeethEnc.
-Short subjects (up to three words after removing a recognized search prefix) use
-keyword retrieval across French titles, texts, and explanations. Every returned
-source must contain all keywords, with simple singular/plural variants. Missing
-keywords return an empty list: `couronne` and `hadith couronne` no longer return
-unrelated neighbours. Accents matter (`couronne` does not match `couronné`).
-Longer phrases and negations retain semantic retrieval. The UI labels the search
-method; semantic neighbours may not answer the query. The provisional retrieval
-benchmark does not establish religious accuracy.
-
-Upgrade an existing index from its original cached source records without
-re-encoding, then restart the API:
-
-```bash
+# Or upgrade an existing index's metadata from its cached source records without re-encoding
 docker compose exec api python scripts/build_hadith_index.py --upgrade-search-documents
 docker compose restart api
+
+# Try the API search policy from the CLI
+bash api/scripts/search_hadith.sh "Je cherche le hadith sur la colère"
 ```
 
-The upgrade verifies the exact source checksum and preserves a metadata backup.
-If the cache is missing or changed, rebuild the index instead. New builds include
-the source text metadata automatically.
+#### Production VPS Mount for Hadith Index Artifacts
 
-In production, the API image or persistent volume must contain both
-`hadith_index.npz` and `hadith_index_meta.json` at the paths configured by
-`HADITH_INDEX_PATH` and `HADITH_INDEX_META_PATH`. A fresh Git checkout does not
-include them, and `.cache/` is excluded from Docker images. Build or copy the
-matching pair before deployment; keyword search requires metadata schema 2 with
-`search_documents`. The metadata upgrade requires the original source cache.
-API error logs include `errorCauses` to distinguish missing files, incompatible
-metadata, embedding model failures, and HadeethEnc connection errors behind a 503.
-
-For the VPS layout with `/srv/apps/sawt-ai/repo` as the Git checkout, keep the
-index files in `/srv/apps/sawt-ai/data/hadith`, outside the checkout. In the
-existing `/srv/apps/sawt-ai/docker-compose.yml`, add these entries to the
-`sawt-api` service, preserving its other settings:
+`hadith_index.npz` and `hadith_index_meta.json` (metadata schema 2 with `search_documents`) are local artifacts excluded from Git and Docker images. On the VPS (`/srv/apps/sawt-ai`), store both validated files in `/srv/apps/sawt-ai/data/hadith` outside the Git checkout and mount them read-only into `sawt-api`:
 
 ```yaml
     environment:
@@ -407,19 +212,7 @@ existing `/srv/apps/sawt-ai/docker-compose.yml`, add these entries to the
           create_host_path: false
 ```
 
-This mounts the Hadith directory read-only at `/app/data/hadith`. The two path
-variables in `environment` override the values in `repo/api/.env`.
-
-Create `data/hadith` on the VPS and transfer both validated files directly into
-it before applying this configuration. The mount requires the directory to
-exist; it does not create an empty directory silently. Run `docker compose
-config --quiet` from `/srv/apps/sawt-ai`, then `docker compose up -d --no-build
-sawt-api` to apply the mount to the current image. A simple container restart
-does not apply changed mounts or environment variables. Subsequent deployments
-can keep using `deploy.sh`: replacing containers and pruning images, build
-cache, or stopped containers does not delete this host directory.
-
-After recreating the API, validate the configured artifacts:
+Apply with `docker compose config --quiet && docker compose up -d --no-build sawt-api` (a plain restart does not apply new mounts/env), then validate the loaded artifacts:
 
 ```bash
 docker exec -i sawt-api python - <<'PY'
@@ -432,154 +225,169 @@ print(len(load_search_documents(config)), "validated search documents")
 PY
 ```
 
-The transferred index must match the configured model, language, and source URL.
+See [`api/evaluation/HADITH_SEARCH.md`](api/evaluation/HADITH_SEARCH.md) for the official HadeethEnc corpus evaluation, E5 comparisons, and human review guidelines.
 
-Try the same search policy as the API from the project root (Docker required):
+<a id="quran-content-tafsir"></a>
+### 📖 French Translation & Tafsir Workflow
 
-```bash
-bash api/scripts/search_hadith.sh "Je cherche le hadith sur la colère"
+- **Tajwid Loading Order**: Local snapshot (`TAJWID_DATA_PATH`) → backup URL (`TAJWID_BACKUP_URL`, e.g. public Supabase Storage JSON) → external AlQuran Cloud API.
+- **French Translation Pilot (`GET /quran/content`)**: Reads local QuranEnc (Rachid Maach) snapshots (`QURAN_TRANSLATION_PATH`) grouped by ayah alongside verified tafsirs only. If tafsir storage is unavailable, the route degrades gracefully with `tafsir_status: unavailable` while keeping recognition and Tajwid functional.
+- **Supabase Tafsir Storage & Internal Review (`/internal/tafsir`)**: Install [`supabase/tafsir_entries.sql`](supabase/tafsir_entries.sql) before importing snapshots. Set `TAFSIR_REVIEW_PASSWORD` in the backend environment to enable the password-protected review UI (`/internal/tafsir`, excluded from Umami and served with `Cache-Control: no-store` and `X-Robots-Tag: noindex, nofollow`).
+- **Offline Pilot Scripts**: `import_tafsir_sources.py` (Quran Foundation Content Sync via `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QF_ENV`) and `generate_tafsir_fr.py` (resumable DeepL batch drafts with `--dry-run`, `DEEPL_API_KEY` backend-only; never triggered by live requests).
+- Full workflow details live in [`api/docs/quran_content.md`](api/docs/quran_content.md).
+
+<a id="public-pages-contact"></a>
+### 📄 Public Pages & Contact Form
+
+Server-rendered public pages (`/legal-notice`, `/terms-of-service`, `/contact`) are linked from the footer and remain readable without JavaScript. Privacy details live at `/legal-notice#privacy`, with HTTP 301 redirects from `/privacy-policy` and `/privacy-policy/`.
+
+- Publisher metadata and default contact email live in [`ui/app/content/legal.ts`](ui/app/content/legal.ts) (overridable with `NUXT_PUBLIC_CONTACT_EMAIL`).
+- The contact form posts directly from the browser to **Web3Forms** with lazy-loaded **hCaptcha** (using Web3Forms' free site key). Configure `NUXT_PUBLIC_CONTACT_EMAIL` and `NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in the **root `.env`** file (see [`.env.example`](.env.example)), then recreate `ui`:
+  ```bash
+  docker compose up -d --force-recreate --no-deps ui
+  ```
+- Without a Web3Forms key, the form disables cleanly while keeping direct email contact accessible.
+
+<a id="environment-variables"></a>
+### 🌍 Environment Variables
+
+#### Frontend (root [`.env.example`](.env.example))
+
+```dotenv
+NUXT_PUBLIC_CONTACT_EMAIL=na.labrazi@gmail.com
+NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY=
+# NUXT_PUBLIC_API_BASE_URL=https://api.sawt-ai.nabster.dev
+# NUXT_PUBLIC_ANDROID_DOWNLOAD_URL=/downloads/sawt-ai-android.apk
 ```
 
-This prints up to three ranked HadeethEnc titles and links using the built index.
-From the `api` directory, use `bash scripts/search_hadith.sh` instead.
-The launcher prepares its Python dependencies inside Docker on first use.
-Use `--variant benchmark` explicitly for historical experiments and raw scores.
+Set `NUXT_PUBLIC_SITE_URL` in production (without a trailing slash, e.g. `https://sawt-ai.nabster.dev`) so Open Graph, canonical links, and JSON-LD structured data resolve to absolute URLs.
 
-Try the current built index from the terminal:
+#### Backend ([`api/.env.example`](api/.env.example))
 
-```bash
-python api/scripts/build_hadith_index.py
-python api/scripts/search_hadith.py "Ne pas se mettre en colère"
+```dotenv
+ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+WHISPER_MODEL_NAME=turbo
+QURAN_VERSETS_PATH=/app/assets/quran_versets.json
+QURAN_TRANSLATION_PATH=
+TAJWID_DATA_PATH=
+TAJWID_BACKUP_URL=
+IMAM_MODEL_PATH=/training/artifacts/models/imam_ecapa_v2/best_model.pt
+SUPABASE_URL=
+SUPABASE_API_KEY=
+SUPABASE_FEEDBACK_TABLE=feedbacks
+TAFSIR_REVIEW_PASSWORD=
+HADEETHENC_BASE_URL=https://hadeethenc.com/api/v1
+HADITH_LANGUAGE=fr
+HADITH_EMBEDDING_MODEL=intfloat/multilingual-e5-base
+HADITH_INDEX_STRATEGY=multi_context
+HADITH_INDEX_PATH=/app/assets/hadith_index.npz
+HADITH_INDEX_META_PATH=/app/assets/hadith_index_meta.json
 ```
 
-See [`api/evaluation/HADITH_SEARCH.md`](api/evaluation/HADITH_SEARCH.md) for the
-official HadeethEnc corpus, reproducible E5 comparisons, token truncation diagnostics,
-and the human review required before validating retrieval quality.
+> **Security notes:** List each trusted origin explicitly in `ALLOWED_ORIGINS` (avoid wildcards with credentials). Use the Supabase **Project URL** for `SUPABASE_URL` (not the Postgres DSN) and a server-side key (`service_role` or `sb_secret`) for `SUPABASE_API_KEY` — never `anon` or `sb_publishable`. Keep `TAFSIR_REVIEW_PASSWORD`, `DEEPL_API_KEY`, and `QF_*` strictly in the backend environment.
 
-End-to-end backend audio smoke benchmark (generated locally, with no downloaded corpus):
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- TESTS & CI/CD -->
+<a id="tests"></a>
+# 🧪 Tests, Benchmarks & CI/CD
+
+### 🔬 Backend API Tests (`pytest`, 85% coverage threshold)
+
+Configured in [`api/pytest.ini`](api/pytest.ini) (`--cov=app --cov-fail-under=85`):
 
 ```bash
+python3 -m venv api/.venv
+api/.venv/bin/pip install -r api/requirements-test.txt
+api/.venv/bin/pytest -c api/pytest.ini api/tests
+```
+
+### ⚡ Frontend Lint, Typecheck & Unit Tests (Biome + Vitest, 80% line threshold)
+
+Configured with `@nlabrazi/config-biome` and `@nlabrazi/config-vitest` ([`ui/vitest.config.ts`](ui/vitest.config.ts)):
+
+```bash
+cd ui
+npm run check
+npm run typecheck
+npm test
+npm run test:coverage
+```
+
+### 🎭 Frontend End-to-End Tests (Playwright)
+
+Playwright tests under `ui/tests/e2e/` cover landing, navigation, recognition, verse details & Tajwid, Quran content, Hadith text/voice search, internal tafsir review, legal/contact pages, motion, and Android download link. In CI, the suite runs parallelized against the built Nitro server ([`ui/playwright.config.ts`](ui/playwright.config.ts)):
+
+```bash
+cd ui
+npm run test:e2e
+npm run test:e2e:ui
+npm run test:e2e:report
+
+# Or run inside the official Playwright Docker image
+docker run --rm --ipc=host -e CI=true -w /workspace/ui \
+  -v "$(pwd)":/workspace \
+  mcr.microsoft.com/playwright:v1.63.0-noble \
+  bash -c "npm ci && npm run test:e2e"
+```
+
+### 📊 Quality Benchmarks
+
+```bash
+# Verse detection text-matching benchmark (api/evaluation/verse_detection_corpus.json)
+api/.venv/bin/python api/scripts/evaluate_verse_detection.py
+
+# End-to-end audio smoke benchmark (see api/evaluation/AUDIO_BENCHMARK.md)
 api/.venv/bin/python api/scripts/build_audio_evaluation_corpus.py
 docker compose exec api python scripts/evaluate_audio_recognition.py
 ```
 
-See [`api/evaluation/AUDIO_BENCHMARK.md`](api/evaluation/AUDIO_BENCHMARK.md) for
-the private-recitation injection point, consent rules, noisy SNR variants,
-offline model setup, quality metrics, and CI-style quality gates.
+See [`api/evaluation/AUDIO_BENCHMARK.md`](api/evaluation/AUDIO_BENCHMARK.md) for offline model setup, SNR noise variants, private recitation consent rules, and release gates.
 
-The current test suite covers:
+### 🚀 Continuous Integration & Renovate
 
-- FastAPI routes for `recognize`, `feedback`, and `tajwid`
-- language screening, transcription policy, passage ranking, and rejection reasons
-- reproducible text and audio evaluation metrics with manual release gates
-- frontend recording transitions, double-click protection, result/rejection screens, and navigation
-- feedback, tajwid loading, confidence rendering, accessibility, and utility parsing
-- Playwright E2E coverage for landing page rendering, responsive viewports, mock audio synthesis, recognition workflow, rejection guidance, verse details sheet with Tajwid reader, and feedback forms
-- automated Jenkins CI pipeline with dedicated `Frontend E2E tests` stage using `mcr.microsoft.com/playwright:v1.63.0-noble`
-
-### 🌍 Environment Variables
-
-Example API variables are available in [`api/.env.example`](api/.env.example):
-
-```env
-ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
-WHISPER_MODEL_NAME=turbo
-QURAN_VERSETS_PATH=/app/assets/quran_versets.json
-QURAN_TRANSLATION_PATH=/app/assets/quran_translation_fr.json
-TAJWID_DATA_PATH=/app/assets/quran_tajwid.json
-TAJWID_BACKUP_URL=https://<project-ref>.supabase.co/storage/v1/object/public/assets/quran_tajwid.json
-IMAM_MODEL_PATH=/training/artifacts/models/imam_ecapa_v2/best_model.pt
-SUPABASE_URL=https://<project-ref>.supabase.co
-SUPABASE_API_KEY=<service_role_or_sb_secret>
-SUPABASE_FEEDBACK_TABLE=feedbacks
-```
-
-Set `ALLOWED_ORIGINS` with each trusted frontend origin explicitly.
-Example for production: `https://sawt-ai.nabster.dev`.
-Set `NUXT_PUBLIC_SITE_URL` to the public frontend origin (without a trailing slash) so social sharing metadata uses absolute URLs.
-Do not rely on wildcard preview domains when credentials are enabled.
-The tajwid loading order is: local snapshot, backup URL, then external API.
-`TAJWID_BACKUP_URL` works well with a public JSON file stored in Supabase Storage.
-The French translation pilot contains Al-Fatiha, Al-Baqara 1–5 and 255, imported
-from QuranEnc (Rachid Maach) with source responses and version metadata preserved.
-It is read locally using `QURAN_TRANSLATION_PATH` and exposed through
-`GET /quran/content`, grouped by ayah with verified tafsirs only. See
-[the import and integration guide](api/docs/quran_content.md).
-French tafsir drafts can be imported locally and stored through the backend.
-Install [the tafsir table](supabase/tafsir_entries.sql) before inserting real
-pilot snapshots. The password-protected review interface is available at
-`/internal/tafsir`; set `TAFSIR_REVIEW_PASSWORD` in the backend environment to
-enable access. See [the activation guide](api/docs/quran_content.md#étape-6--interface-interne-de-review).
-If tafsir storage is unavailable, the public route still returns the local
-translation with `tafsir_status: unavailable`. Opening recognition-result details
-shows the Arabic passage and loads French content separately, grouped by ayah.
-Only verified tafsirs appear, with separate Ibn Kathir / As-Sa‘di choices.
-Closing and reopening the details rechecks the current review state without a
-tafsir cache. A French-content error leaves recognition and tajwid usable.
-The pilot workflow is covered by an import-to-public-API integration test and
-a browser scenario linking the internal review screen to public verse details.
-Supabase and the tafsir texts are simulated in these tests. A manual
-`generate_tafsir_fr.py` script translates supplied Arabic pilot passages through
-DeepL into private `need_review` snapshots, reusable by the existing Supabase
-import. Each completed passage is saved in a private progress file, so rerunning
-the same batch resumes after quota exhaustion or interruption. Configure
-`DEEPL_API_KEY` only in the backend environment; `--dry-run` validates and counts
-the remaining source characters without API calls. No translation is
-triggered by recognition or public display, and no real tafsir corpus is bundled.
-See [the pilot generation guide](api/docs/quran_content.md#étape-10--génération-française-du-pilote-avec-deepl).
-`import_tafsir_sources.py` prepares each original Arabic pilot from Quran
-Foundation Content Sync. It keeps the selected raw passages and sync checkpoint
-in a private archive accepted by the generator. Configure backend-only
-`QF_CLIENT_ID`, `QF_CLIENT_SECRET` and `QF_ENV` with matching Developer Console
-credentials. No DeepL call or Supabase write occurs during source import. See
-[the source import guide](api/docs/quran_content.md#étape-12--récupération-des-originaux-du-pilote).
-Use the Supabase Project URL, not the Postgres connection string, for `SUPABASE_URL`.
-Use a server-side key only for `SUPABASE_API_KEY`, not an `anon` or `sb_publishable` key.
+The Jenkins pipeline ([`Jenkinsfile`](Jenkinsfile)) uses `nabster-ci`:
+1. **Parallel CI Checks**:
+   - **Backend (`python:3.12-slim`)**: `pytest -c pytest.ini` enforcing the 85% coverage threshold.
+   - **Frontend (`node:26`)**: `npmCi`, `npm run check`, `npm test` (80% line coverage threshold), and `npm run build`.
+2. **Frontend E2E (`mcr.microsoft.com/playwright:v1.63.0-noble`)**: Parallel Playwright execution against the built Nitro server, archiving HTML reports and traces.
+3. **Docker Build & Push (GHCR)**: Publishes `sawt-ai-api` (CPU-only PyTorch wheels) and `sawt-ai-ui` (`target: 'prod'` with BuildKit `npmrc` secret).
+4. **Notifications & Dependency Updates**: Telegram status notifications via `notifyTelegram`, and automated dependency updates via **Renovate** ([`renovate.json`](renovate.json)) targeting `staging`.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-
+---
 
 <!-- CONTRIBUTING -->
+<a id="contributing"></a>
 # 🙌 Contributing
 
-We welcome all contributions! 🛠️ Whether it's fixing a typo, improving documentation, or suggesting a new feature — **every little bit helps**.
-
-To contribute:
-1. 🍴 Fork the repo
-2. 🔧 Create a feature branch (`git checkout -b feat/my-feature`)
-3. 💬 Commit your changes (`git commit -m "feat: add my feature"`)
-4. 🚀 Push to your fork (`git push origin feat/my-feature`)
-5. 📨 Open a pull request
-
-Thanks a lot for your support! 💙
+This is a proprietary repository. External contributions and Pull Requests are not accepted.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
 
 <!-- LICENSE -->
+<a id="license"></a>
 ### 📄 License
 
-This project is licensed under the **MIT License** 📜.
-You're free to use, modify, and distribute it — just remember to give credit 🤝.
+This project is proprietary software (**All Rights Reserved**). See [`LICENSE`](LICENSE) for full terms.
 
-See the full license in [`LICENSE.txt`](https://en.wikipedia.org/wiki/MIT_License) for details.
+> **Third-Party Assets & Components:** Brand icons reused in the Contact page come from Font Awesome Free by Fonticons, Inc. ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Quranic translations, Tajwid data, and Hadith texts originate from their respective public sources (QuranEnc, AlQuran Cloud, HadeethEnc) and remain subject to their respective terms.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
 
 <!-- CONTACT -->
+<a id="contact"></a>
 ### 📬 Contact
 
-- 🛟 [Support and bug reports][issues-url]
-- 📧 [Contact Sawt-AI](https://sawt-ai.nabster.dev/contact) — the email can be overridden with `NUXT_PUBLIC_CONTACT_EMAIL`
-- 📁 [Project Repository](https://github.com/nlabrazi/sawt-ai)
+- 💼 [LinkedIn][linkedin-url]
+- 🛟 [Support & Bug Reports][issues-url]
+- 📧 [Contact Sawt-AI](https://sawt-ai.nabster.dev/contact)
+- 🌐 [Portfolio](https://www.nabster.dev/)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
 
 <!-- MARKDOWN LINKS & IMAGES -->
 [contributors-shield]: https://img.shields.io/github/contributors/nlabrazi/sawt-ai.svg?style=for-the-badge
@@ -590,54 +398,27 @@ See the full license in [`LICENSE.txt`](https://en.wikipedia.org/wiki/MIT_Licens
 [stars-url]: https://github.com/nlabrazi/sawt-ai/stargazers
 [issues-shield]: https://img.shields.io/github/issues/nlabrazi/sawt-ai.svg?style=for-the-badge
 [issues-url]: https://github.com/nlabrazi/sawt-ai/issues
-[license-shield]: https://img.shields.io/github/license/nlabrazi/sawt-ai.svg?style=for-the-badge
-[license-url]: https://github.com/nlabrazi/sawt-ai/blob/master/LICENSE.txt
+[license-shield]: https://img.shields.io/badge/license-Proprietary-red?style=for-the-badge
+[license-url]: LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/nabil-labrazi
-[product-screenshot]: app/assets/images/screenshot.png
-[Next.js]: https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
-[Next-url]: https://nextjs.org/
-[Rails.js]: https://img.shields.io/badge/rails-%23CC0000.svg?style=for-the-badge&logo=ruby-on-rails&logoColor=white
-[Rails-url]: https://rubyonrails.org/
-[React.js]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
-[React-url]: https://reactjs.org/
-[Ruby.js]: https://img.shields.io/badge/ruby-%23CC342D.svg?style=for-the-badge&logo=ruby&logoColor=white
-[Ruby-url]: https://www.ruby-lang.org/en/
-[Vue.js]: https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D
+[linkedin-url]: https://www.linkedin.com/in/nabil-labrazi/
+[Nuxt.js]: https://img.shields.io/badge/Nuxt%204-00DC82?style=for-the-badge&logo=nuxtdotjs&logoColor=white
+[Nuxt-url]: https://nuxt.com/
+[Vue.js]: https://img.shields.io/badge/Vue%203-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white
 [Vue-url]: https://vuejs.org/
-[Angular.io]: https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white
-[Angular-url]: https://angular.io/
-[Svelte.dev]: https://img.shields.io/badge/Svelte-4A4A55?style=for-the-badge&logo=svelte&logoColor=FF3E00
-[Svelte-url]: https://svelte.dev/
-[Laravel.com]: https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white
-[Laravel-url]: https://laravel.com
-[Bootstrap.com]: https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white
-[Bootstrap-url]: https://getbootstrap.com
-[JQuery.com]: https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white
-[JQuery-url]: https://jquery.com
-[Javascript.js]: https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E
-[Javascript-url]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
-[NodeJs.js]: https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white
-[NodeJs-url]: https://nodejs.org/en/
-[TypeScript.js]: https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white
+[TypeScript.js]: https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white
 [TypeScript-url]: https://www.typescriptlang.org/
-[RxJS.js]: https://img.shields.io/badge/rxjs-%23B7178C.svg?style=for-the-badge&logo=reactivex&logoColor=white
-[RxJS-url]: https://rxjs.dev/
-[NestJs.io]: https://img.shields.io/badge/nestjs-E0234E?style=for-the-badge&logo=nestjs&logoColor=white
-[NestJs-url]: https://nestjs.com/
-[Prisma.io]: https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white
-[Prisma-url]: https://www.prisma.io/
-[Python.io]: https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54
+[Capacitor.io]: https://img.shields.io/badge/Capacitor%208-119EFF?style=for-the-badge&logo=capacitor&logoColor=white
+[Capacitor-url]: https://capacitorjs.com/
+[FastAPI.io]: https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white
+[FastAPI-url]: https://fastapi.tiangolo.com/
+[Python.io]: https://img.shields.io/badge/Python%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white
 [Python-url]: https://www.python.org/
-[Railway.io]: https://img.shields.io/badge/Railway-000000?style=for-the-badge&logo=railway&logoColor=white
-[Railway-url]: https://railway.app/
-[Docker.io]: https://img.shields.io/badge/docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
+[Docker.io]: https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
 [Docker-url]: https://www.docker.com/
-[PostgreSQL.js]: https://img.shields.io/badge/postgresql-316192?style=for-the-badge&logo=postgresql&logoColor=white
-[PostgreSQL-url]: https://www.postgresql.org/
-[TailwindCSS.js]: https://img.shields.io/badge/tailwindcss-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white
-[TailwindCSS-url]: https://tailwindcss.com/
-[Stimulus.js]: https://img.shields.io/badge/stimulus-0a0a0a?style=for-the-badge&logo=stimulus&logoColor=white
-[Stimulus-url]: https://stimulus.hotwired.dev/
+[Biome.js]: https://img.shields.io/badge/Biome-60A5FA?style=for-the-badge&logo=biome&logoColor=white
+[Biome-url]: https://biomejs.dev/
+[Vitest.js]: https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white
+[Vitest-url]: https://vitest.dev/
 [Playwright.io]: https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white
 [Playwright-url]: https://playwright.dev/
