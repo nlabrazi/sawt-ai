@@ -169,9 +169,11 @@ const imamStatusText = computed(() => {
 
 .hero-panel {
   border-radius: 24px;
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  background: rgba(9, 18, 32, 0.66);
-  box-shadow: 0 18px 52px rgba(2, 6, 23, 0.18);
+  border: 1px solid rgba(230, 194, 116, 0.24);
+  background: linear-gradient(170deg, rgba(8, 43, 38, 0.86), rgba(4, 26, 23, 0.82));
+  box-shadow:
+    inset 0 1px 0 rgba(246, 228, 184, 0.1),
+    0 20px 56px rgba(0, 12, 10, 0.34);
   padding: 26px;
 }
 
@@ -180,7 +182,7 @@ const imamStatusText = computed(() => {
   font-size: 13px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #93c5fd;
+  color: var(--sawt-gold, #e6c274);
 }
 
 .hero-main {
@@ -194,8 +196,8 @@ const imamStatusText = computed(() => {
   line-height: 1.1;
   font-family: 'Amiri', serif;
   direction: rtl;
-  color: #f8fafc;
-  text-shadow: 0 0 24px rgba(96, 165, 250, 0.12);
+  color: var(--sawt-gold-light, #f6e4b8);
+  text-shadow: 0 0 28px rgba(230, 194, 116, 0.22);
 }
 
 .surah-transliteration {
@@ -203,12 +205,12 @@ const imamStatusText = computed(() => {
   font-size: 25px;
   font-weight: 800;
   text-align: center;
-  color: #eff6ff;
+  color: var(--sawt-ink, #f6f2e8);
 }
 
 .verse-range {
   margin: 8px 0 0;
-  color: #b8c6d8;
+  color: var(--sawt-ink-soft, #c4dcd4);
   font-size: 18px;
 }
 
@@ -231,9 +233,9 @@ const imamStatusText = computed(() => {
   align-items: center;
   min-height: 38px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(138, 176, 164, 0.22);
   background: rgba(255, 255, 255, 0.05);
-  color: #e2e8f0;
+  color: var(--sawt-ink, #f6f2e8);
 }
 
 .confidence-detail {
@@ -241,37 +243,38 @@ const imamStatusText = computed(() => {
 }
 
 .confidence-detail.banner-success {
-  border-color: rgba(34, 197, 94, 0.16);
-  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(44, 224, 194, 0.28);
+  background: rgba(44, 224, 194, 0.12);
 }
 
 .confidence-detail.banner-warning {
-  border-color: rgba(245, 158, 11, 0.18);
-  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(230, 194, 116, 0.34);
+  background: rgba(230, 194, 116, 0.12);
 }
 
 .confidence-detail.banner-error {
-  border-color: rgba(239, 68, 68, 0.18);
-  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.24);
+  background: rgba(239, 68, 68, 0.12);
 }
 
 .confidence-label {
   font-size: 13px;
   font-weight: 800;
-  color: #e2e8f0;
+  color: var(--sawt-ink, #f6f2e8);
 }
 
 .imam-chip {
   padding: 0 16px;
   font-size: 13px;
   font-weight: 700;
-  color: #dbeafe;
+  border-color: rgba(230, 194, 116, 0.24);
+  color: var(--sawt-gold-light, #f6e4b8);
 }
 
 .imam-status-text {
   margin: 12px 0 0;
   text-align: center;
-  color: #8ea1b9;
+  color: var(--sawt-ink-muted, #8ab0a4);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -285,26 +288,36 @@ const imamStatusText = computed(() => {
 }
 
 .primary-btn {
-  border: none;
+  border: 1px solid rgba(230, 194, 116, 0.48);
   border-radius: 999px;
   min-height: 52px;
-  padding: 0 22px;
+  padding: 0 24px;
   font-weight: 700;
   cursor: pointer;
   transition:
     transform 0.2s ease,
     opacity 0.2s ease,
-    background 0.2s ease;
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .primary-btn:hover {
   transform: translateY(-1px);
+  background: linear-gradient(135deg, #179884, #0d6b5d);
+  border-color: rgba(246, 228, 184, 0.65);
+}
+
+.primary-btn:focus-visible {
+  outline: 2px solid var(--sawt-focus, #5ef0d6);
+  outline-offset: 3px;
 }
 
 .primary-btn {
-  background: #2563eb;
-  color: #fff;
-  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.22);
+  background: linear-gradient(135deg, #138573, #0b5a4f);
+  color: #fcfaf4;
+  box-shadow:
+    inset 0 1px 0 rgba(246, 228, 184, 0.24),
+    0 12px 32px rgba(10, 112, 96, 0.34);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -317,6 +330,7 @@ const imamStatusText = computed(() => {
 
 .empty-title {
   margin: 12px 0 0;
+  color: var(--sawt-ink, #f6f2e8);
   font-size: 30px;
   line-height: 1.15;
 }
@@ -324,7 +338,7 @@ const imamStatusText = computed(() => {
 .empty-text {
   margin: 12px auto 0;
   max-width: 560px;
-  color: #cbd5e1;
+  color: var(--sawt-ink-soft, #c4dcd4);
   line-height: 1.7;
 }
 

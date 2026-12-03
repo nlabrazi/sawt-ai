@@ -67,7 +67,7 @@ const showDownload = downloadUrl && Capacitor.getPlatform() !== 'android'
 }
 
 .download-link:focus-visible {
-  outline: 2px solid #67e8f9;
+  outline: 2px solid var(--sawt-focus, #5ef0d6);
   outline-offset: 4px;
 }
 
@@ -105,9 +105,9 @@ const showDownload = downloadUrl && Capacitor.getPlatform() !== 'android'
 .beta-label {
   flex-shrink: 0;
   padding: 3px 6px;
-  border: 1px solid #536178;
+  border: 1px solid rgba(230, 194, 116, 0.36);
   border-radius: 999px;
-  color: #d7e1ee;
+  color: var(--sawt-gold-light, #f6e4b8);
   font-size: 10px;
   font-weight: 500;
   line-height: 1.2;

@@ -138,7 +138,7 @@ function getState(stepKey: LoadingStep) {
   border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
-  color: #9fb0c4;
+  color: var(--sawt-ink-muted, #8ab0a4);
   font: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -150,13 +150,13 @@ function getState(stepKey: LoadingStep) {
 }
 
 .cancel-action:hover {
-  border-color: rgba(148, 163, 184, 0.16);
-  background: rgba(15, 23, 42, 0.4);
-  color: #fff;
+  border-color: rgba(230, 194, 116, 0.24);
+  background: rgba(7, 41, 36, 0.72);
+  color: var(--sawt-ink, #f6f2e8);
 }
 
 .cancel-action:focus-visible {
-  outline: 2px solid #93c5fd;
+  outline: 2px solid var(--sawt-focus, #5ef0d6);
   outline-offset: 3px;
 }
 
@@ -171,6 +171,7 @@ function getState(stepKey: LoadingStep) {
 
 .main-title {
   margin: 14px 0 0;
+  color: var(--sawt-ink, #f6f2e8);
   font-size: clamp(28px, 4vw, 40px);
   line-height: 1.02;
   font-weight: 800;
@@ -182,7 +183,7 @@ function getState(stepKey: LoadingStep) {
   min-height: 52px;
   margin: 15px 0 0;
   max-width: 500px;
-  color: #aebdd0;
+  color: var(--sawt-ink-soft, #c4dcd4);
   font-size: 17px;
   line-height: 1.55;
   text-wrap: balance;
@@ -208,15 +209,15 @@ function getState(stepKey: LoadingStep) {
   left: calc(100% / 6);
   right: calc(100% / 6);
   height: 2px;
-  background: rgba(148, 163, 184, .16);
+  background: rgba(138, 176, 164, 0.2);
 }
 
 .progress-fill {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #3b82f6, #7dd3fc);
+  background: linear-gradient(90deg, var(--sawt-aqua, #2ce0c2), var(--sawt-gold, #e6c274));
   transform-origin: left;
-  box-shadow: 0 0 12px rgba(96, 165, 250, .3);
+  box-shadow: 0 0 12px rgba(44, 224, 194, 0.34);
 }
 
 .loading-step {
@@ -224,7 +225,7 @@ function getState(stepKey: LoadingStep) {
   display: grid;
   justify-items: center;
   gap: 8px;
-  color: #66788f;
+  color: #6a9185;
   font-size: 12px;
   font-weight: 700;
 }
@@ -237,43 +238,43 @@ function getState(stepKey: LoadingStep) {
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: #101c2d;
-  border: 1px solid #33465e;
+  background: #062823;
+  border: 1px solid rgba(138, 176, 164, 0.3);
 }
 
 .step-dot {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: #53657b;
+  background: #4e7569;
 }
 
 .loading-step.is-active {
-  color: #dbeafe;
+  color: var(--sawt-gold-light, #f6e4b8);
 }
 
 .loading-step.is-active .step-dot {
-  background: #93c5fd;
-  box-shadow: 0 0 0 5px rgba(96, 165, 250, 0.12);
+  background: var(--sawt-aqua, #2ce0c2);
+  box-shadow: 0 0 0 5px rgba(44, 224, 194, 0.16);
 }
 
 .loading-step.is-active .step-indicator {
-  border-color: #60a5fa;
-  background: #142d4e;
+  border-color: var(--sawt-gold, #e6c274);
+  background: #0b3c35;
 }
 
 .loading-step.is-done .step-indicator {
-  border-color: #3b82f6;
-  background: #1d4ed8;
-  color: #fff;
+  border-color: rgba(230, 194, 116, 0.65);
+  background: #0f7666;
+  color: #fcfaf4;
 }
 
 .loading-step.is-done {
-  color: #91a2b8;
+  color: var(--sawt-ink-muted, #8ab0a4);
 }
 
 .loading-step.is-done .step-dot {
-  background: #60a5fa;
+  background: var(--sawt-aqua, #2ce0c2);
 }
 
 @media (max-width: 640px) {

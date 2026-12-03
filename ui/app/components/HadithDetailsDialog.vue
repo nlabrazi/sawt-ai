@@ -79,16 +79,16 @@ dialog {
   max-height: calc(100dvh - 48px);
   margin: auto;
   padding: 0;
-  border: 1px solid #34465f;
+  border: 1px solid rgba(230, 194, 116, 0.28);
   border-radius: 24px;
-  background: #101c2d;
-  color: #eef4fc;
-  box-shadow: 0 30px 100px #0008;
+  background: #052621;
+  color: var(--sawt-ink, #f6f2e8);
+  box-shadow: 0 30px 100px rgba(0, 10, 9, 0.72);
 }
 
 dialog::backdrop {
-  background: #030812bd;
-  backdrop-filter: blur(5px);
+  background: rgba(1, 14, 12, 0.78);
+  backdrop-filter: blur(6px);
 }
 
 .reading-sheet {
@@ -104,9 +104,9 @@ dialog::backdrop {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 22px;
-  background: #101c2df5;
-  border-bottom: 1px solid #293a51;
-  color: #b9c9df;
+  background: rgba(5, 38, 33, 0.96);
+  border-bottom: 1px solid rgba(230, 194, 116, 0.2);
+  color: var(--sawt-gold-light, #f6e4b8);
   font-size: 13px;
 }
 
@@ -116,10 +116,10 @@ button {
   width: 44px;
   height: 44px;
   flex-shrink: 0;
-  border: 1px solid #334762;
+  border: 1px solid rgba(230, 194, 116, 0.28);
   border-radius: 12px;
-  color: #dce9fc;
-  background: #1b2b41;
+  color: var(--sawt-gold-light, #f6e4b8);
+  background: #0b3932;
   cursor: pointer;
 }
 
@@ -129,6 +129,7 @@ button {
 
 h2 {
   margin: 0;
+  color: var(--sawt-ink, #f6f2e8);
   font-size: 25px;
   line-height: 1.45;
 }
@@ -136,20 +137,21 @@ h2 {
 h3 {
   margin: 28px 0 12px;
   font-size: 16px;
-  color: #c9ddfa;
+  color: var(--sawt-gold, #e6c274);
 }
 
 .grade {
-  color: #b6d8c6;
+  color: var(--sawt-aqua-soft, #7ff4df);
   line-height: 1.6;
 }
 
 .arabic-surface {
   margin-top: 24px;
   padding: 24px;
+  border: 1px solid rgba(230, 194, 116, 0.32);
   border-radius: 18px;
-  background: #eaf0e8;
-  color: #142d24;
+  background: #f4eedf;
+  color: #103229;
 }
 
 .arabic-text {
@@ -162,7 +164,7 @@ h3 {
 
 .source-text {
   margin: 0;
-  color: #c3cfdf;
+  color: var(--sawt-ink-soft, #c4dcd4);
   line-height: 1.85;
   white-space: pre-line;
 }
@@ -173,11 +175,11 @@ h3 {
   gap: 8px;
   min-height: 44px;
   margin-top: 28px;
-  color: #93c5fd;
+  color: var(--sawt-gold, #e6c274);
 }
 
 button:focus-visible, a:focus-visible {
-  outline: 2px solid #93c5fd;
+  outline: 2px solid var(--sawt-focus, #5ef0d6);
   outline-offset: 3px;
 }
 

@@ -40,11 +40,11 @@
   margin: 0;
   font-size: 13px;
   line-height: 1.6;
-  color: #8c9db4;
+  color: var(--sawt-ink-muted, #8ab0a4);
 }
 
 .footer-brand a {
-  color: inherit;
+  color: var(--sawt-gold-light, #f6e4b8);
   text-decoration: none;
 }
 
@@ -60,19 +60,19 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #a1b0c5;
+  color: var(--sawt-ink-muted, #8ab0a4);
   text-decoration: none;
   font-size: 12px;
   transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .footer-links a:hover {
-  color: #fff;
+  color: var(--sawt-gold-light, #f6e4b8);
 }
 
 .footer-links a:focus-visible,
 .footer-brand a:focus-visible {
-  outline: 2px solid #93c5fd;
+  outline: 2px solid var(--sawt-focus, #5ef0d6);
   outline-offset: 4px;
 }
 

@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
   android: {
     allowMixedContent: false,
     webContentsDebuggingEnabled: false,
-    backgroundColor: '#07101d',
+    backgroundColor: '#031c19',
   },
   plugins: {
     SystemBars: {
@@ -23,7 +23,7 @@ const config: CapacitorConfig = {
     },
     SplashScreen: {
       launchAutoHide: false,
-      backgroundColor: '#07101d',
+      backgroundColor: '#031c19',
       androidSplashResourceName: 'sawt_splash',
       showSpinner: false,
     },

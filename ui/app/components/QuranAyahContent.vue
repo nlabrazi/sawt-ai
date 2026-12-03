@@ -88,20 +88,20 @@ watch(
 }
 
 .french-ayah + .french-ayah {
-  border-top: 1px solid #b8c4d1;
+  border-top: 1px solid #d7caa9;
   padding-top: 22px;
 }
 
 .ayah-heading {
   margin: 0 0 16px;
   font-size: 18px;
-  color: #172033;
+  color: #0d2b24;
 }
 
 .section-heading {
   margin: 0 0 10px;
   font-size: 15px;
-  color: #274b9f;
+  color: #0f6254;
 }
 
 .french-text {
@@ -116,12 +116,12 @@ watch(
   margin: 10px 0 0;
   font-size: 13px;
   line-height: 1.6;
-  color: #526274;
+  color: #4f635b;
   overflow-wrap: anywhere;
 }
 
 .source-metadata a {
-  color: #274b9f;
+  color: #0f6254;
   text-decoration: underline;
 }
 
@@ -132,7 +132,7 @@ watch(
 
 .translation-notes summary {
   cursor: pointer;
-  color: #274b9f;
+  color: #0f6254;
 }
 
 .translation-notes .french-text {
@@ -153,16 +153,17 @@ watch(
 .source-button {
   min-height: 42px;
   padding: 0 16px;
-  border: 1px solid #9fb0ce;
+  border: 1px solid #96bbb0;
   border-radius: 999px;
   background: transparent;
-  color: #1f3473;
+  color: #0b4a40;
   font-weight: 700;
   cursor: pointer;
 }
 
 .source-button[aria-pressed='true'] {
-  background: #bccae3;
+  background: #d9e8e1;
+  border-color: #0f6254;
 }
 
 .source-button:disabled {
@@ -173,7 +174,7 @@ watch(
 .source-button:focus-visible,
 .source-metadata a:focus-visible,
 .translation-notes summary:focus-visible {
-  outline: 3px solid rgba(49, 88, 183, 0.24);
+  outline: 3px solid rgba(15, 98, 84, 0.3);
   outline-offset: 2px;
 }
 </style>

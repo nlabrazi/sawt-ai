@@ -145,7 +145,7 @@ function handleClick() {
   border: 0;
   border-radius: 32px;
   background: transparent;
-  color: #f8fafc;
+  color: var(--sawt-ink, #f6f2e8);
   display: inline-grid;
   justify-items: center;
   align-content: center;
@@ -155,7 +155,7 @@ function handleClick() {
 }
 
 .action-button:focus-visible {
-  outline: 3px solid rgba(147, 197, 253, 0.9);
+  outline: 3px solid rgba(94, 240, 214, 0.9);
   outline-offset: 5px;
 }
 
@@ -181,21 +181,20 @@ function handleClick() {
 }
 
 .button-signal {
-  inset: -14px;
-
-  background: radial-gradient(circle, rgba(56, 189, 248, .5), rgba(59, 130, 246, .15));
-  filter: blur(16px);
+  inset: -16px;
+  background: radial-gradient(circle, rgba(44, 224, 194, 0.45), rgba(230, 194, 116, 0.16) 56%, transparent 74%);
+  filter: blur(18px);
 }
 
 .button-ripple {
   inset: -4px;
-  border: 1px solid rgba(125, 211, 252, .55);
+  border: 1px solid rgba(44, 224, 194, 0.58);
   pointer-events: none;
 }
 
 .button-orbit {
   inset: -18px;
-  border: 1px dashed rgba(147, 197, 253, .4);
+  border: 1px dashed rgba(230, 194, 116, 0.38);
   pointer-events: none;
 }
 
@@ -203,19 +202,25 @@ function handleClick() {
   position: absolute;
   top: 23px;
   left: 25px;
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #a5f3fc;
-  box-shadow: 0 0 12px rgba(125, 211, 252, .8);
+  background: #f6e4b8;
+  box-shadow: 0 0 12px rgba(246, 228, 184, 0.9);
 }
 
 .icon-shell { display: grid; place-items: center; }
 
 .button-ring {
   inset: 0;
-  border: 1px solid rgba(147, 197, 253, 0.3);
-  background: rgba(37, 99, 235, 0.08);
+  border: 1.5px solid rgba(44, 224, 194, 0.42);
+  background: conic-gradient(
+    from 20deg,
+    rgba(44, 224, 194, 0.16) 0deg,
+    rgba(230, 194, 116, 0.24) 125deg,
+    rgba(44, 224, 194, 0.12) 245deg,
+    rgba(44, 224, 194, 0.16) 360deg
+  );
   transition:
     border-color 180ms ease,
     transform 180ms ease;
@@ -226,10 +231,11 @@ function handleClick() {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: radial-gradient(circle at 30% 15%, #60a5fa, #2563eb 55%, #1e40af);
+  border: 1px solid rgba(230, 194, 116, 0.48);
+  background: radial-gradient(circle at 30% 18%, #1a9480, #0c5d50 56%, #052e28);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 18px 48px rgba(37, 99, 235, 0.3);
+    inset 0 1px 0 rgba(246, 228, 184, 0.34),
+    0 18px 48px rgba(8, 108, 92, 0.36);
   transition:
     background 180ms ease,
     box-shadow 180ms ease,
@@ -239,7 +245,7 @@ function handleClick() {
 .button-icon {
   width: 60px;
   height: 60px;
-  color: #fff;
+  color: #fcf7eb;
 }
 
 .stop-icon {
@@ -253,40 +259,42 @@ function handleClick() {
   line-height: 1.2;
   font-weight: 750;
   letter-spacing: -0.01em;
+  color: var(--sawt-gold-light, #f6e4b8);
 }
 
 .action-button:hover:not(:disabled) .button-ring {
-  border-color: rgba(191, 219, 254, 0.58);
+  border-color: rgba(230, 194, 116, 0.65);
 }
 
 .action-button:hover:not(:disabled) .button-core {
-  background: #1d4ed8;
+  background: radial-gradient(circle at 30% 18%, #20a690, #0e6d5e 56%, #073831);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 22px 58px rgba(37, 99, 235, 0.36);
+    inset 0 1px 0 rgba(246, 228, 184, 0.42),
+    0 22px 58px rgba(44, 224, 194, 0.34);
 }
 
 .is-recording .button-ring {
-  border-color: rgba(226, 232, 240, 0.44);
-  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(246, 228, 184, 0.56);
+  background: rgba(230, 194, 116, 0.08);
 }
 
 .is-recording .button-core {
-  background: #f8fafc;
-  box-shadow: 0 18px 48px rgba(2, 6, 23, 0.28);
+  background: linear-gradient(145deg, #fbf4e4, #ebd6a6);
+  border-color: rgba(246, 228, 184, 0.9);
+  box-shadow: 0 18px 48px rgba(2, 18, 16, 0.38);
 }
 
 .is-recording:hover:not(:disabled) .button-core {
-  background: #fff;
-  box-shadow: 0 22px 58px rgba(2, 6, 23, 0.34);
+  background: linear-gradient(145deg, #fffaf0, #f2e0b8);
+  box-shadow: 0 22px 58px rgba(2, 18, 16, 0.44);
 }
 
 .is-recording .button-icon {
-  color: #0f172a;
+  color: #052823;
 }
 
 .is-loading .button-core {
-  background: rgba(37, 99, 235, 0.9);
+  background: radial-gradient(circle at 30% 18%, #168472, #094c42 68%);
 }
 
 .loading-icon {

@@ -279,14 +279,15 @@ function onFileChange(event: Event) {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #60a5fa;
-  box-shadow: 0 0 0 5px rgba(96, 165, 250, 0.1);
+  background: var(--sawt-aqua, #2ce0c2);
+  box-shadow: 0 0 0 5px rgba(44, 224, 194, 0.14);
 }
 
 .main-title {
   width: 100%;
   margin: 0;
   max-width: 440px;
+  color: var(--sawt-ink, #f6f2e8);
   font-size: clamp(28px, 4vw, 40px);
   line-height: 1.2;
   font-weight: 800;
@@ -299,7 +300,7 @@ function onFileChange(event: Event) {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: #f8fafc;
+  color: var(--sawt-gold-light, #f6e4b8);
   font-variant-numeric: tabular-nums;
   font-size: 22px;
   line-height: 1;
@@ -319,14 +320,14 @@ function onFileChange(event: Event) {
   height: 4px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.18);
+  background: rgba(138, 176, 164, 0.2);
 }
 
 .recording-progress-fill {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #60a5fa;
+  background: linear-gradient(90deg, var(--sawt-aqua, #2ce0c2), var(--sawt-gold, #e6c274));
   transition: width 0.24s linear;
 }
 
@@ -352,11 +353,11 @@ function onFileChange(event: Event) {
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 0 18px;
+  border: 1px solid rgba(230, 194, 116, 0.24);
   border-radius: 999px;
-  background: transparent;
-  color: #dbeafe;
+  background: rgba(7, 41, 36, 0.55);
+  color: var(--sawt-gold-light, #f6e4b8);
   font: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -368,21 +369,21 @@ function onFileChange(event: Event) {
 }
 
 .file-button:hover {
-  border-color: rgba(147, 197, 253, 0.36);
-  background: rgba(30, 41, 59, 0.58);
+  border-color: rgba(230, 194, 116, 0.48);
+  background: rgba(11, 56, 49, 0.86);
   color: #fff;
 }
 
 .file-button:focus-visible,
 .options-shell summary:focus-visible {
-  outline: 2px solid #93c5fd;
+  outline: 2px solid var(--sawt-focus, #5ef0d6);
   outline-offset: 3px;
 }
 
 .upload-hint {
   max-width: 100%;
   margin: 14px 0 0;
-  color: #a1b0c5;
+  color: var(--sawt-ink-muted, #8ab0a4);
   font-size: 12px;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -391,7 +392,7 @@ function onFileChange(event: Event) {
 .options-shell {
   width: 100%;
   margin-top: 4px;
-  color: #aebdd0;
+  color: var(--sawt-ink-soft, #c4dcd4);
 }
 
 .options-shell summary {
@@ -399,7 +400,7 @@ function onFileChange(event: Event) {
   margin: 0 auto;
   min-height: 44px;
   padding: 12px 8px;
-  color: #91a2b8;
+  color: var(--sawt-ink-muted, #8ab0a4);
   font-size: 13px;
   cursor: pointer;
 }
@@ -407,9 +408,9 @@ function onFileChange(event: Event) {
 .option-content {
   margin-top: 10px;
   padding: 14px 16px;
-  border: 1px solid rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(230, 194, 116, 0.16);
   border-radius: 18px;
-  background: rgba(8, 17, 32, 0.46);
+  background: rgba(6, 36, 32, 0.62);
 }
 
 .imam-toggle {
@@ -429,7 +430,7 @@ function onFileChange(event: Event) {
 .imam-toggle-checkbox {
   width: 18px;
   height: 18px;
-  accent-color: #3b82f6;
+  accent-color: var(--sawt-aqua, #2ce0c2);
   cursor: pointer;
 }
 
@@ -438,7 +439,7 @@ function onFileChange(event: Event) {
 }
 
 .imam-toggle-text {
-  color: #dce6f2;
+  color: var(--sawt-ink, #f6f2e8);
   font-size: 14px;
   font-weight: 700;
 }
@@ -449,10 +450,10 @@ function onFileChange(event: Event) {
   gap: 4px;
   min-height: 21px;
   padding: 0 7px;
-  border: 1px solid rgba(147, 197, 253, 0.22);
+  border: 1px solid rgba(230, 194, 116, 0.32);
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.1);
-  color: #bfdbfe;
+  background: rgba(230, 194, 116, 0.12);
+  color: var(--sawt-gold-light, #f6e4b8);
   font-size: 9px;
   font-weight: 800;
   text-transform: uppercase;
@@ -466,7 +467,7 @@ function onFileChange(event: Event) {
 .imam-toggle-hint {
   margin: 7px auto 0;
   max-width: 330px;
-  color: #7f91a8;
+  color: var(--sawt-ink-muted, #8ab0a4);
   font-size: 12px;
   line-height: 1.5;
 }

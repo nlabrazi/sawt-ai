@@ -348,7 +348,7 @@ async function copyVerse() {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(2, 6, 23, 0.72);
+  background: rgba(1, 16, 14, 0.78);
   backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
@@ -363,10 +363,10 @@ async function copyVerse() {
   display: flex;
   flex-direction: column;
   border-radius: 28px;
-  border: 1px solid rgba(148, 163, 184, 0.32);
-  background: var(--tajwid-reading-surface, #dce3ea);
-  color: #172033;
-  box-shadow: 0 30px 100px rgba(2, 6, 23, 0.5);
+  border: 1px solid rgba(185, 168, 127, 0.5);
+  background: var(--tajwid-reading-surface, #f4eedf);
+  color: #162e27;
+  box-shadow: 0 30px 100px rgba(0, 14, 12, 0.58);
   overflow: hidden;
 }
 
@@ -376,7 +376,7 @@ async function copyVerse() {
   height: 5px;
   border-radius: 999px;
   margin-top: 12px;
-  background: #aab7c5;
+  background: #c5b694;
 }
 
 .sheet-header {
@@ -385,7 +385,7 @@ async function copyVerse() {
   justify-content: space-between;
   gap: 18px;
   padding: 22px 22px 18px;
-  border-bottom: 1px solid #b8c4d1;
+  border-bottom: 1px solid #d7caa9;
 }
 
 .sheet-header > div {
@@ -399,7 +399,7 @@ async function copyVerse() {
   font-size: 13px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #274b9f;
+  color: #0f6254;
 }
 
 .sheet-title {
@@ -408,13 +408,13 @@ async function copyVerse() {
   line-height: 1.1;
   text-align: center;
   font-family: 'Amiri Quran', 'Amiri', serif;
-  color: #111827;
+  color: #0d2b24;
 }
 
 .sheet-subtitle {
   margin: 8px 0 0;
   text-align: center;
-  color: #526274;
+  color: #4f635b;
 }
 
 .close-btn,
@@ -445,18 +445,18 @@ async function copyVerse() {
   flex: 0 0 auto;
   padding: 0 14px;
   white-space: nowrap;
-  border: 1px solid #b8c4d1;
-  background: #e8edf2;
-  color: #27364a;
+  border: 1px solid #cbbd9b;
+  background: #faf6eb;
+  color: #16382f;
 }
 
 .close-btn:hover {
-  background: #d2dae3;
+  background: #ece3cd;
 }
 
 .close-btn:focus-visible,
 .sheet-btn:focus-visible {
-  outline: 3px solid rgba(49, 88, 183, 0.24);
+  outline: 3px solid rgba(15, 98, 84, 0.3);
   outline-offset: 2px;
 }
 
@@ -482,9 +482,9 @@ async function copyVerse() {
 
 .content-card,
 .action-card {
-  border: 1px solid #b8c4d1;
-  border-radius: 8px;
-  background: #e8edf2;
+  border: 1px solid #d7caa9;
+  border-radius: 12px;
+  background: #fbf8ef;
   padding: 18px;
 }
 
@@ -499,7 +499,7 @@ async function copyVerse() {
   line-height: 1.8;
   direction: rtl;
   text-align: right;
-  color: #3f4f62;
+  color: #3b5149;
 }
 
 .arabic-verse-text {
@@ -508,6 +508,7 @@ async function copyVerse() {
   font-size: 28px;
   line-height: 2;
   text-align: right;
+  color: #102b24;
 }
 
 .french-ayahs {
@@ -518,7 +519,7 @@ async function copyVerse() {
 .content-status {
   margin: 0;
   line-height: 1.6;
-  color: #526274;
+  color: #4f635b;
 }
 
 .french-ayahs + .content-status,
@@ -530,17 +531,17 @@ async function copyVerse() {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  background: #ced8e4;
+  background: #ece3ce;
 }
 
 .sheet-btn {
-  background: #bccae3;
-  border: 1px solid #9fb0ce;
-  color: #1f3473;
+  background: #d9e8e1;
+  border: 1px solid #96bbb0;
+  color: #0b4a40;
 }
 
 .sheet-btn:hover:not(:disabled) {
-  background: #afc0dd;
+  background: #c7dfd5;
 }
 
 .sheet-btn:disabled {
@@ -552,7 +553,7 @@ async function copyVerse() {
   margin: 14px 0 0;
   font-size: 20px;
   font-weight: 700;
-  color: #172033;
+  color: #102b24;
 }
 
 .imam-list {
@@ -568,8 +569,8 @@ async function copyVerse() {
   min-height: 36px;
   padding: 0 14px;
   border-radius: 999px;
-  background: #cbd5e1;
-  color: #334155;
+  background: #e5dcc5;
+  color: #2c433b;
 }
 
 .error-text {

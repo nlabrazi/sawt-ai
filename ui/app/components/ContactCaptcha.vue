@@ -70,7 +70,7 @@ defineExpose({ reset })
 
 .captcha-error {
   margin-top: 12px;
-  color: #c4cfdf;
+  color: var(--sawt-ink-soft, #c4dcd4);
   font-size: 14px;
 }
 
@@ -81,16 +81,16 @@ defineExpose({ reset })
 .captcha-error button {
   min-height: 44px;
   padding: 8px 16px;
-  border: 1px solid rgba(255, 255, 255, .18);
+  border: 1px solid rgba(230, 194, 116, 0.28);
   border-radius: 8px;
-  background: rgba(255, 255, 255, .05);
+  background: rgba(10, 48, 42, 0.65);
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 
 .captcha-error button:focus-visible {
-  outline: 2px solid #93c5fd;
+  outline: 2px solid var(--sawt-focus, #5ef0d6);
   outline-offset: 3px;
 }
 </style>
