@@ -33,11 +33,11 @@ defineProps<{
   max-width: calc(100vw - 24px);
   min-height: 42px;
   padding: 10px 14px;
-  border: 1px solid rgba(134, 239, 172, 0.22);
-  border-radius: 8px;
-  background: rgba(9, 24, 24, 0.96);
-  box-shadow: 0 14px 38px rgba(2, 6, 23, 0.36);
-  color: #ecfdf5;
+  border: 1px solid rgba(230, 194, 116, 0.34);
+  border-radius: 12px;
+  background: rgba(5, 34, 30, 0.96);
+  box-shadow: 0 14px 38px rgba(0, 14, 12, 0.44);
+  color: #f6f2e8;
   display: inline-flex;
   align-items: center;
   gap: 9px;

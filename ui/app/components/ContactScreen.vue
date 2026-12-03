@@ -191,15 +191,15 @@ onBeforeUnmount(() => requestController?.abort())
   position: absolute;
   left: 0;
   bottom: -7px;
-  width: 42px;
+  width: 48px;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #38bdf8, #f472b6);
+  background: linear-gradient(90deg, #e6c274, #2ce0c2);
 }
 
 .contact-page .contact-intro {
   margin: 16px 0 32px;
-  color: rgba(255, 255, 255, .6);
+  color: var(--sawt-ink-muted, #8ab0a4);
   font-size: 14px;
 }
 
@@ -211,17 +211,18 @@ onBeforeUnmount(() => requestController?.abort())
 .contact-card {
   min-width: 0;
   padding: 24px;
-  border: 1px solid rgba(255, 255, 255, .1);
+  border: 1px solid rgba(230, 194, 116, 0.2);
   border-radius: 16px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 0 0 1px rgba(255, 255, 255, .02);
+  background: linear-gradient(160deg, rgba(10, 48, 42, 0.72), rgba(5, 29, 26, 0.76));
+  box-shadow: inset 0 1px 0 rgba(246, 228, 184, 0.08), 0 12px 36px rgba(0, 12, 10, 0.24);
   backdrop-filter: blur(8px);
-  transition: box-shadow 220ms ease;
+  transition: box-shadow 220ms ease, border-color 220ms ease;
 }
 
 @media (hover: hover) {
   .contact-card:hover {
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 0 50px rgba(56, 189, 248, .14), 0 0 90px rgba(244, 114, 182, .08);
+    border-color: rgba(230, 194, 116, 0.36);
+    box-shadow: 0 0 0 1px rgba(230, 194, 116, 0.14), 0 0 44px rgba(44, 224, 194, 0.12), 0 0 80px rgba(230, 194, 116, 0.08);
   }
 }
 
@@ -257,35 +258,35 @@ onBeforeUnmount(() => requestController?.abort())
   justify-content: center;
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(255, 255, 255, .14);
+  border: 1px solid rgba(230, 194, 116, 0.26);
   border-radius: 14px;
-  background: rgba(255, 255, 255, .06);
-  color: rgba(255, 255, 255, .82);
+  background: rgba(15, 72, 63, 0.48);
+  color: var(--sawt-gold-light, #f6e4b8);
 }
 
 .contact-card .contact-label {
   margin: 0;
-  color: #94a3b8;
+  color: var(--sawt-ink-muted, #8ab0a4);
   font-size: 13px;
   line-height: 1.5;
 }
 
 .contact-card .contact-link {
-  color: #e2e8f0;
+  color: var(--sawt-ink, #f6f2e8);
   font-size: 15px;
   text-decoration: none;
   transition: color 200ms ease;
 }
 
 .contact-card .contact-link:hover {
-  color: #7dd3fc;
+  color: var(--sawt-aqua-soft, #7ff4df);
 }
 
 .contact-guidance {
   margin-top: 28px;
   padding-top: 20px;
-  border-top: 1px solid rgba(148, 163, 184, .18);
-  color: rgba(255, 255, 255, .7);
+  border-top: 1px solid rgba(230, 194, 116, 0.18);
+  color: var(--sawt-ink-soft, #c4dcd4);
   font-size: 14px;
 }
 
@@ -316,7 +317,7 @@ fieldset>.form-field {
 .form-field label {
   display: block;
   margin-bottom: 8px;
-  color: rgba(255, 255, 255, .6);
+  color: var(--sawt-ink-soft, #c4dcd4);
   font-size: 14px;
 }
 
@@ -326,10 +327,10 @@ fieldset>.form-field {
   width: 100%;
   min-height: 44px;
   padding: 12px 16px;
-  border: 1px solid rgba(255, 255, 255, .1);
+  border: 1px solid rgba(230, 194, 116, 0.2);
   border-radius: 12px;
-  background: rgba(255, 255, 255, .05);
-  color: #fff;
+  background: rgba(3, 24, 21, 0.72);
+  color: var(--sawt-ink, #f6f2e8);
   font: inherit;
   font-size: 16px;
   line-height: 1.5;
@@ -337,7 +338,7 @@ fieldset>.form-field {
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-  color: rgba(255, 255, 255, .4);
+  color: rgba(164, 200, 189, 0.56);
 }
 
 .form-field textarea {
@@ -347,7 +348,7 @@ fieldset>.form-field {
 .form-field input:focus-visible,
 .form-field textarea:focus-visible,
 button:focus-visible {
-  outline: 2px solid #93c5fd;
+  outline: 2px solid var(--sawt-focus, #5ef0d6);
   outline-offset: 3px;
 }
 
@@ -360,18 +361,18 @@ button:focus-visible {
 }
 
 .send-actions span {
-  color: rgba(255, 255, 255, .6);
+  color: var(--sawt-ink-muted, #8ab0a4);
   font-size: 13px;
 }
 
 .send-actions button {
   min-height: 44px;
   padding: 12px 20px;
-  border: 0;
+  border: 1px solid rgba(230, 194, 116, 0.5);
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(94, 234, 212, .95), rgba(99, 102, 241, .9));
-  box-shadow: 0 10px 25px rgba(56, 189, 248, .22), inset 0 1px 0 rgba(255, 255, 255, .4);
-  color: #0b0f1a;
+  background: linear-gradient(135deg, #138573, #0b5a4f);
+  box-shadow: 0 10px 25px rgba(10, 112, 96, 0.3), inset 0 1px 0 rgba(246, 228, 184, 0.28);
+  color: #fcfaf4;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -379,7 +380,7 @@ button:focus-visible {
 }
 
 .send-actions button:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.08);
 }
 
 fieldset:disabled {
@@ -393,7 +394,7 @@ fieldset:disabled button {
 .privacy-notice,
 .form-unavailable {
   margin-top: 16px;
-  color: #a6b8d0;
+  color: var(--sawt-ink-muted, #8ab0a4);
   font-size: 12px;
   line-height: 1.7;
 }

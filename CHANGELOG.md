@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Align web UI and Android native splash/theme palette with the deep emerald, champagne gold, and acoustic aqua artwork
+
 ## [v1.16.0] - 2026-11-26
 
 ### Added

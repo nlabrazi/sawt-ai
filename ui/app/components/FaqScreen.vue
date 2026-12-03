@@ -52,14 +52,15 @@ const questions = [
 
 h1 {
   margin: 0 0 32px;
+  color: var(--sawt-ink, #f6f2e8);
   font-size: clamp(28px, 4vw, 40px);
   line-height: 1.2;
   letter-spacing: -.045em;
   text-align: center;
 }
 
-.questions { border-top: 1px solid #26384f; }
-.question { border-bottom: 1px solid #26384f; }
+.questions { border-top: 1px solid rgba(230, 194, 116, 0.2); }
+.question { border-bottom: 1px solid rgba(230, 194, 116, 0.2); }
 
 summary {
   display: flex;
@@ -68,7 +69,7 @@ summary {
   gap: 16px;
   min-height: 64px;
   padding: 18px 0;
-  color: #dce9fc;
+  color: var(--sawt-ink, #f6f2e8);
   font-size: 15px;
   line-height: 1.5;
   list-style: none;
@@ -76,11 +77,11 @@ summary {
 }
 
 summary::-webkit-details-marker { display: none; }
-summary svg { flex-shrink: 0; transition: transform 160ms ease; }
+summary svg { flex-shrink: 0; color: var(--sawt-gold, #e6c274); transition: transform 160ms ease; }
 .question[open] summary svg { transform: rotate(180deg); }
 
 summary:focus-visible {
-  outline: 2px solid #93c5fd;
+  outline: 2px solid var(--sawt-focus, #5ef0d6);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -88,7 +89,7 @@ summary:focus-visible {
 p {
   margin: 0;
   padding: 0 28px 20px 0;
-  color: #aebed3;
+  color: var(--sawt-ink-soft, #c4dcd4);
   font-size: 14px;
   line-height: 1.8;
 }

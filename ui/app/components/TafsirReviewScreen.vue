@@ -224,7 +224,7 @@ async function verify(entry: TafsirReviewEntry) {
 .review-header { justify-content: space-between; }
 h1 { font-size: 1.5rem; }
 h2 { font-size: 1.1rem; }
-a { color: #93c5fd; }
+a { color: var(--sawt-gold, #e6c274); }
 .login {
   max-width: 420px;
   display: grid;
@@ -245,23 +245,23 @@ label, .filter-control { display: grid; gap: 8px; }
 input, select, textarea, button {
   font: inherit;
   border-radius: 8px;
-  border: 1px solid #3a506e;
+  border: 1px solid rgba(230, 194, 116, 0.28);
   padding: 10px 12px;
-  background: #122136;
-  color: #fff;
+  background: #082e29;
+  color: var(--sawt-ink, #f6f2e8);
 }
 
 button { cursor: pointer; min-height: 44px; }
 button:disabled, select:disabled { opacity: .5; cursor: default; }
 input:focus-visible, select:focus-visible, textarea:focus-visible,
 button:focus-visible, summary:focus-visible {
-  outline: 2px solid #93c5fd;
+  outline: 2px solid var(--sawt-focus, #5ef0d6);
   outline-offset: 3px;
 }
 
 .review-entry {
-  background: #0d1a2c;
-  border: 1px solid #283d59;
+  background: #062520;
+  border: 1px solid rgba(230, 194, 116, 0.2);
   border-radius: 12px;
   padding: 20px;
   margin: 20px 0;

@@ -143,6 +143,7 @@ const statusPanel = computed(() => {
 
 .main-title {
   margin: 12px 0 0;
+  color: var(--sawt-ink, #f6f2e8);
   font-size: clamp(28px, 4vw, 40px);
   line-height: 1.04;
   font-weight: 800;
@@ -153,7 +154,7 @@ const statusPanel = computed(() => {
 .main-subtitle {
   margin: 14px auto 0;
   max-width: 540px;
-  color: #9fb0c4;
+  color: var(--sawt-ink-muted, #8ab0a4);
   font-size: 16px;
   line-height: 1.55;
   text-wrap: balance;
@@ -166,9 +167,9 @@ const statusPanel = computed(() => {
 
 .status-panel {
   padding: 16px 18px;
-  border: 1px solid rgba(248, 113, 113, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.24);
   border-radius: 18px;
-  background: rgba(127, 29, 29, 0.2);
+  background: rgba(127, 29, 29, 0.22);
 }
 
 .status-label {
@@ -182,18 +183,18 @@ const statusPanel = computed(() => {
 
 .status-text {
   margin: 6px 0 0;
-  color: #e2e8f0;
+  color: #f3ece2;
   line-height: 1.55;
 }
 
 .reset-action {
   justify-self: center;
   min-height: 46px;
-  padding: 0 18px;
-  border: 1px solid rgba(147, 197, 253, 0.22);
+  padding: 0 20px;
+  border: 1px solid rgba(230, 194, 116, 0.28);
   border-radius: 999px;
-  background: rgba(30, 64, 175, 0.18);
-  color: #dbeafe;
+  background: rgba(9, 49, 43, 0.72);
+  color: var(--sawt-gold-light, #f6e4b8);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -209,13 +210,13 @@ const statusPanel = computed(() => {
 }
 
 .reset-action:hover {
-  border-color: rgba(147, 197, 253, 0.4);
-  background: rgba(37, 99, 235, 0.24);
+  border-color: rgba(230, 194, 116, 0.52);
+  background: rgba(14, 70, 61, 0.9);
   color: #fff;
 }
 
 .reset-action:focus-visible {
-  outline: 2px solid #93c5fd;
+  outline: 2px solid var(--sawt-focus, #5ef0d6);
   outline-offset: 3px;
 }
 
