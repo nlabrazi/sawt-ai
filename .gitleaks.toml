@@ -1,0 +1,14 @@
+title = "Sawt-AI Gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Allowlist HuggingFace tokenizer commit SHAs in evaluation snapshots"
+condition = "AND"
+paths = [
+  '''^api/evaluation/.*\.json$''',
+]
+regexes = [
+  '''"document_tokenizer_revision":\s*"[0-9a-f]{40}"''',
+]
