@@ -1,4 +1,4 @@
-@Library('nabster-ci') _
+@Library('nabster-ci@staging') _
 
 def builtDockerShaTags = []
 
@@ -60,26 +60,11 @@ pipeline {
         }
 
         stage('Frontend E2E tests') {
-            agent {
-                docker {
-                    image 'mcr.microsoft.com/playwright:v1.65.2-noble'
-                    args '--ipc=host'
-                    reuseNode true
-                }
-            }
-            environment {
-                CI = 'true'
-                HOME = '/tmp'
-            }
             steps {
-                dir('ui') {
-                    sh 'npm run test:e2e'
-                }
-            }
-            post {
-                always {
-                    archiveArtifacts artifacts: 'ui/playwright-report/**, ui/test-results/**', allowEmptyArchive: true
-                }
+                runPlaywrightE2e(
+                    workingDir: 'ui',
+                    archiveReports: true
+                )
             }
         }
 
