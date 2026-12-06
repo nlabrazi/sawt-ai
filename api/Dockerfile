@@ -21,6 +21,16 @@ RUN --mount=type=cache,target=/root/.cache/pip \
        fi \
     && pip install -r requirements.txt
 
-COPY . .
+RUN groupadd --gid 1000 appuser \
+    && useradd --uid 1000 --gid 1000 --create-home --home-dir /home/appuser --shell /usr/sbin/nologin appuser \
+    && mkdir -p /home/appuser/.cache/huggingface \
+    && chown -R appuser:appuser /app /home/appuser
+
+COPY --chown=appuser:appuser . .
+
+ENV HOME=/home/appuser
+ENV HF_HOME=/home/appuser/.cache/huggingface
+USER appuser
+EXPOSE 8000
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
