@@ -23,7 +23,7 @@ async function start() {
     emit('verified', '')
     widget = api.render(container.value, {
       // Clé de site partagée officielle pour Web3Forms Free.
-      sitekey: '50b2fe65-b00b-4b9e-ad62-3ba471098be2',
+      sitekey: '50b2fe65-b00b-4b9e-ad62-3ba471098be2', // gitleaks:allow
       theme: 'dark',
       size: 'compact',
       hl: 'fr',

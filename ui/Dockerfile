@@ -17,6 +17,9 @@ COPY . .
 ##################################
 FROM base AS dev
 ENV NODE_ENV=development
+RUN mkdir -p /app/.nuxt /app/node_modules/.cache /app/node_modules/.vite \
+    && chown node:node /app /app/.nuxt /app/node_modules /app/node_modules/.cache /app/node_modules/.vite
+USER node
 EXPOSE 3000
 # Only reinstall at startup if a mounted node_modules volume is empty.
 CMD ["sh", "-c", "[ -x node_modules/.bin/nuxt ] || npm ci; exec npm run dev -- --host 0.0.0.0"]
@@ -39,8 +42,10 @@ ENV PORT=3000
 ENV NITRO_HOST=0.0.0.0
 ENV NITRO_PORT=3000
 
-COPY --from=build /app/.output ./.output
-COPY --from=build /app/package*.json ./
+RUN chown node:node /app
+COPY --from=build --chown=node:node /app/.output ./.output
+COPY --from=build --chown=node:node /app/package*.json ./
 
+USER node
 EXPOSE 3000
 CMD ["node", ".output/server/index.mjs"]
