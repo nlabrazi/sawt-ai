@@ -31,11 +31,11 @@
     "android:publish": "npm run android:release && node scripts/prepare-android-download.mjs"
   },
   "dependencies": {
-    "@capacitor/android": "^8.6.3",
-    "@capacitor/app": "^8.1.2",
-    "@capacitor/browser": "^8.0.5",
-    "@capacitor/core": "^8.6.3",
-    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/splash-screen": "^9.0.2",
     "@lucide/vue": "^1.87.0",
     "@vueuse/core": "^15.1.0",
     "motion-v": "^2.13.0",
@@ -44,7 +44,7 @@
     "vue-router": "^5.6.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.6.3",
+    "@capacitor/cli": "^9.1.1",
     "@nlabrazi/config-biome": "^0.2.1",
     "@nlabrazi/config-playwright": "^0.1.1",
     "@nlabrazi/config-vitest": "^0.3.0",
