@@ -15,7 +15,7 @@ COPY requirements.txt .
 ARG PYTORCH_INDEX_URL
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install --upgrade pip setuptools wheel \
-    && TORCH_PKGS="$(grep -E '^(torch|torchaudio)==' requirements.txt || true)" \
+    && TORCH_PKGS="$(grep -E '^(torch|torchaudio|torchcodec)==' requirements.txt || true)" \
     && if [ -n "$TORCH_PKGS" ]; then \
          pip install --index-url "${PYTORCH_INDEX_URL}" $TORCH_PKGS; \
        fi \
