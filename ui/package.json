@@ -36,7 +36,7 @@
     "@capacitor/browser": "^9.0.2",
     "@capacitor/core": "^9.1.1",
     "@capacitor/splash-screen": "^9.0.2",
-    "@lucide/vue": "^1.87.0",
+    "@lucide/vue": "^1.88.0",
     "@vueuse/core": "^15.1.0",
     "motion-v": "^2.13.0",
     "nuxt": "^4.7.1",
