@@ -6,23 +6,23 @@ ARG NODE_IMAGE=node:26-bookworm-slim
 ##################################
 FROM ${NODE_IMAGE} AS base
 WORKDIR /app
+RUN chown node:node /app
 
-COPY package*.json .npmrc ./
-RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true npm ci
+USER node
 
-COPY . .
+COPY --chown=node:node package*.json .npmrc ./
+RUN --mount=type=secret,id=npmrc,target=/home/node/.npmrc,uid=1000,gid=1000,mode=0400,required=true npm ci
+
+COPY --chown=node:node . .
 
 ##################################
 # 2) DEV (hot-reload Nuxt)       #
 ##################################
 FROM base AS dev
 ENV NODE_ENV=development
-RUN mkdir -p /app/.nuxt /app/node_modules/.cache /app/node_modules/.vite \
-    && chown node:node /app /app/.nuxt /app/node_modules /app/node_modules/.cache /app/node_modules/.vite
-USER node
+RUN mkdir -p /app/.nuxt /app/node_modules/.cache /app/node_modules/.vite
 EXPOSE 3000
-# Only reinstall at startup if a mounted node_modules volume is empty.
-CMD ["sh", "-c", "[ -x node_modules/.bin/nuxt ] || npm ci; exec npm run dev -- --host 0.0.0.0"]
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
 
 ##################################
 # 3) BUILD (Nuxt production)     #
