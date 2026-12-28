@@ -36,12 +36,12 @@
     "@capacitor/browser": "^9.0.2",
     "@capacitor/core": "^9.2.0",
     "@capacitor/splash-screen": "^9.0.2",
-    "@lucide/vue": "^1.91.0",
+    "@lucide/vue": "^1.94.0",
     "@vueuse/core": "^15.1.0",
-    "motion-v": "^2.14.1",
+    "motion-v": "^2.15.0",
     "nuxt": "^4.7.1",
-    "vue": "^3.5.47",
-    "vue-router": "^5.7.1"
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.0",
