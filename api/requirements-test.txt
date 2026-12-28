@@ -1,7 +1,7 @@
-fastapi==0.165.2
+fastapi==0.168.3
 httpx==0.29.0
 pytest==9.2.0
 pytest-cov==7.1.0
-python-multipart==0.0.34
-rapidfuzz==3.14.7
+python-multipart==0.0.37
+rapidfuzz==4.0.1
 numpy==2.5.5

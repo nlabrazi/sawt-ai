@@ -1198,3 +1198,26 @@ def test_passage_inference_does_not_rescue_unrelated_arabic_text(monkeypatch):
 
     assert outcome.verse is None
     assert outcome.status in {"insufficient", "probable"}
+
+
+def test_rapidfuzz_v4_scoring_and_alignment_contracts():
+    candidates = tuple(FATIHA_VERSES)
+    matches = verse_detection_service.extract_ranked_matches(
+        "الحمد لله رب العلمين",
+        candidates,
+        limit=2,
+    )
+
+    assert len(matches) == 2
+    assert matches[0][0] == "الحمد لله رب العلمين"
+    assert matches[0][1] == pytest.approx(100.0)
+    assert isinstance(matches[0][2], int)
+
+    alignment = fuzz.partial_ratio_alignment(
+        "ملك يوم الدين",
+        "الرحمن الرحيم ملك يوم الدين اياك نعبد",
+    )
+    assert alignment is not None
+    assert alignment.score == pytest.approx(100.0)
+    assert alignment.src_end > alignment.src_start
+    assert alignment.dest_end > alignment.dest_start
